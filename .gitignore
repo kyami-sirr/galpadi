@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+.secret_key
+secrets.h
+galpadi.db*
+__pycache__/

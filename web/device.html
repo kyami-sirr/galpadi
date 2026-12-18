@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GALPADI - Hubungkan Perangkat</title>
+<link rel="icon" href="assets/Logo Galpadi transparan.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --g: #00A651;
+  --g-dark: #007A3D;
+  --b: #003399;
+  --tx: #1E293B;
+  --tx-light: #64748B;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+body {
+  background: #E8F5E9 url('assets/Background Login.png') center center/cover no-repeat fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  color: var(--tx);
+  position: relative;
+}
+
+/* Container transparan & bersih sesuai mockup Image 2 */
+.device-box {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.logo-wrap {
+  margin-bottom: 16px;
+}
+.logo-img {
+  width: 155px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+}
+
+h1.title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #00873E;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+p.subtitle {
+  font-size: 11.5px;
+  color: #334155;
+  line-height: 1.45;
+  margin-bottom: 28px;
+  padding: 0 10px;
+}
+
+.input-container {
+  width: 100%;
+  margin-bottom: 18px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-container i.icon-left {
+  position: absolute;
+  left: 16px;
+  color: #00873E;
+  font-size: 17px;
+  pointer-events: none;
+}
+.input-container input {
+  width: 100%;
+  padding: 14px 20px 14px 48px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: var(--tx);
+  outline: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+}
+.input-container input:focus {
+  background: #ffffff;
+  border-color: #00873E;
+  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.2);
+}
+.input-container input::placeholder {
+  color: #94A3B8;
+  font-size: 13px;
+  text-transform: none;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Tombol kembali (pojok kiri atas) */
+.back-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  color: #00873E;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s;
+  z-index: 5;
+}
+.back-btn:hover { background: #fff; color: #007A3D; transform: translateX(-1px); }
+.back-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.25); }
+
+/* Simpan ID di perangkat ini */
+.remember-row {
+  width: 100%;
+  margin: -4px 0 16px;
+  padding: 0 4px;
+  font-size: 12px;
+  color: #1E293B;
+  text-align: left;
+}
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.remember-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #00873E;
+  cursor: pointer;
+}
+
+/* Tombol Masuk Hijau dengan Panah Putih Bulat */
+.btn-login {
+  width: 100%;
+  background: #00873E;
+  color: #fff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(0, 135, 62, 0.35);
+  transition: all 0.2s;
+}
+.btn-login:hover {
+  background: #007033;
+  transform: translateY(-1px);
+}
+.btn-login .circle-arrow {
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  color: #00873E;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-left: 2px;
+}
+</style>
+</head>
+<body>
+
+<a class="back-btn" id="back-btn" href="login.html" aria-label="Kembali" title="Kembali" onclick="goBack(event)">
+  <i class="fas fa-arrow-left"></i>
+</a>
+
+<div class="device-box">
+  <div class="logo-wrap">
+    <img src="assets/Logo Galpadi transparan.png" alt="GALPADI Galon Padi IoT" class="logo-img">
+  </div>
+
+  <h1 class="title">Hubungkan Perangkat</h1>
+  <p class="subtitle">Masukkan ID perangkat GALPADI Anda untuk melanjutkan ke dashboard.</p>
+
+  <form id="device-form" style="width: 100%;" onsubmit="doConnect(event)">
+    <!-- ID Perangkat Input -->
+    <div class="input-container">
+      <i class="fas fa-microchip icon-left"></i>
+      <input type="text" id="dev-id" placeholder="ID Perangkat" required autocomplete="off">
+    </div>
+
+    <div class="remember-row">
+      <label class="remember-label">
+        <input type="checkbox" id="remember-dev">
+        <span>Simpan ID di perangkat ini</span>
+      </label>
+    </div>
+
+    <!-- Tombol Masuk -->
+    <button type="submit" class="btn-login" id="btn-submit">
+      <span>Masuk</span>
+      <div class="circle-arrow">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </button>
+  </form>
+</div>
+
+<script>
+async function doConnect(e) {
+  e.preventDefault();
+  const devId = document.getElementById("dev-id").value.trim();
+  if (!devId) { showErr("ID Perangkat wajib diisi."); return; }
+
+  const btn = document.getElementById("btn-submit");
+  const idle = `<span>Masuk</span><div class="circle-arrow"><i class="fas fa-arrow-right"></i></div>`;
+  btn.innerHTML = `<span>Memverifikasi...</span>`;
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("/api/device/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ device_id: devId })
+    });
+    const d = await res.json().catch(() => ({}));
+    if (res.status === 401) { location.href = "login.html"; return; }
+    if (!res.ok) { showErr(d.detail || "Gagal menautkan perangkat."); btn.innerHTML = idle; btn.disabled = false; return; }
+    localStorage.setItem("dev", d.device_id);
+    if (document.getElementById("remember-dev").checked) localStorage.setItem("galpadi_dev_saved", d.device_id);
+    else localStorage.removeItem("galpadi_dev_saved");
+    location.href = "dashboard.html";
+  } catch (err) {
+    showErr("Tidak dapat terhubung ke server. Periksa koneksi internet Anda.");
+    btn.innerHTML = idle;
+    btn.disabled = false;
+  }
+}
+
+function showErr(msg) {
+  let el = document.getElementById("err-box");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "err-box";
+    el.style.cssText = "background:#FEE2E2;color:#EF4444;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:14px;width:100%;text-align:left;";
+    document.getElementById("device-form").insertAdjacentElement("beforebegin", el);
+  }
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Cek apakah sudah login (ada user di localStorage)
+  if (!localStorage.getItem("galpadi_user")) {
+    location.href = "login.html";
+    return;
+  }
+  const saved = localStorage.getItem("galpadi_dev_saved");
+  if (saved) {
+    document.getElementById("dev-id").value = saved;
+    document.getElementById("remember-dev").checked = true;
+  }
+});
+
+// Kembali: bila browser ini sudah terhubung ke perangkat -> dashboard; bila belum -> keluar & ke halaman login.
+async function goBack(e) {
+  e.preventDefault();
+  try {
+    const r = await fetch("/api/auth/me", { cache: "no-store" });
+    if (r.ok && (await r.json()).device_id) { location.href = "dashboard.html"; return; }
+  } catch (err) {}
+  ["galpadi_user", "galpadi_email", "galpadi_avatar", "token", "dev", "mqtt_topic"].forEach(k => localStorage.removeItem(k));
+  sessionStorage.removeItem("token");
+  fetch("/api/auth/logout", { method: "POST" }).finally(() => { location.href = "login.html"; });
+}
+</script>
+</body>
+</html>

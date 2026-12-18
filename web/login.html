@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GALPADI - Masuk</title>
+<link rel="icon" href="assets/Logo Galpadi transparan.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --g: #00A651;
+  --g-dark: #007A3D;
+  --b: #003399;
+  --tx: #1E293B;
+  --tx-light: #64748B;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+body {
+  background: #E8F5E9 url('assets/Background Login.png') center center/cover no-repeat fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  color: var(--tx);
+  position: relative;
+}
+
+/* Container transparan & bersih sesuai mockup Image 1 */
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.logo-wrap {
+  margin-bottom: 16px;
+}
+.logo-img {
+  width: 155px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+}
+
+h1.title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #00873E;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+p.subtitle {
+  font-size: 11.5px;
+  color: #334155;
+  line-height: 1.45;
+  margin-bottom: 24px;
+  padding: 0 10px;
+}
+
+.input-container {
+  width: 100%;
+  margin-bottom: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-container i.icon-left {
+  position: absolute;
+  left: 16px;
+  color: #00873E;
+  font-size: 17px;
+  pointer-events: none;
+}
+.input-container input {
+  width: 100%;
+  padding: 13px 44px 13px 48px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--tx);
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+}
+.input-container input:focus {
+  background: #ffffff;
+  border-color: #00873E;
+  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.2);
+}
+.input-container input::placeholder {
+  color: #94A3B8;
+  font-size: 13px;
+}
+.input-container i.toggle-eye {
+  position: absolute;
+  right: 16px;
+  color: #00873E;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Row Ingatkan saya & Lupa password */
+.remember-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 14px;
+  font-size: 12px;
+  color: #1E293B;
+  padding: 0 4px;
+}
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.remember-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #00873E;
+  cursor: pointer;
+}
+.forgot-link {
+  color: #1E293B;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+.forgot-notice {
+  display: none;
+  font-size: 11px;
+  color: #007A3D;
+  background: #DCFCE7;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+/* Tombol Masuk Hijau dengan Panah Putih Bulat */
+.btn-login {
+  width: 100%;
+  background: #00873E;
+  color: #fff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(0, 135, 62, 0.35);
+  transition: all 0.2s;
+}
+.btn-login:hover {
+  background: #007033;
+  transform: translateY(-1px);
+}
+.btn-login .circle-arrow {
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  color: #00873E;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-left: 2px;
+}
+
+/* Divider 'atau masuk dengan' */
+.divider-text {
+  margin: 18px 0 14px;
+  font-size: 11px;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Tombol Google */
+.btn-google {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+}
+.btn-google:hover {
+  background: #ffffff;
+  border-color: #CBD5E1;
+  transform: translateY(-1px);
+}
+.btn-google svg {
+  width: 18px;
+  height: 18px;
+}
+
+.err-msg {
+  background: #FEE2E2;
+  color: #EF4444;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  width: 100%;
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+  <div class="logo-wrap">
+    <img src="assets/Logo Galpadi transparan.png" alt="GALPADI Galon Padi IoT" class="logo-img">
+  </div>
+
+  <h1 class="title">Selamat Datang</h1>
+  <p class="subtitle">Masuk untuk mengelola budidaya padi Anda dengan lebih mudah, cerdas, dan terintegrasi.</p>
+
+  <div id="err-box" class="err-msg"></div>
+  <div id="forgot-box" class="forgot-notice">
+    <i class="fas fa-info-circle"></i> Untuk reset kata sandi, silakan hubungi administrator GALPADI.
+  </div>
+
+  <form id="login-form" style="width: 100%;" onsubmit="doLogin(event)">
+    <!-- Email Input -->
+    <div class="input-container">
+      <i class="far fa-user icon-left"></i>
+      <input type="text" id="username" placeholder="Username" required autocomplete="username" autocapitalize="none" spellcheck="false">
+    </div>
+
+    <!-- Password Input -->
+    <div class="input-container">
+      <i class="fas fa-lock icon-left"></i>
+      <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+      <i class="far fa-eye toggle-eye" id="eye-btn" onclick="togglePass()"></i>
+    </div>
+
+    <!-- Ingatkan saya & Lupa password -->
+    <div class="remember-row">
+      <label class="remember-label">
+        <input type="checkbox" id="remember" checked>
+        <span>Ingatkan saya</span>
+      </label>
+      <a class="forgot-link" onclick="toggleForgotNotice()">Lupa password?</a>
+    </div>
+
+    <!-- Tombol Masuk -->
+    <button type="submit" class="btn-login" id="btn-submit">
+      <span>Masuk</span>
+      <div class="circle-arrow">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </button>
+  </form>
+
+</div>
+
+<script>
+function togglePass() {
+  const p = document.getElementById("password");
+  const eye = document.getElementById("eye-btn");
+  if (p.type === "password") { p.type = "text"; eye.classList.replace("fa-eye", "fa-eye-slash"); }
+  else { p.type = "password"; eye.classList.replace("fa-eye-slash", "fa-eye"); }
+}
+
+function toggleForgotNotice() {
+  const el = document.getElementById("forgot-box");
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+
+function showErr(msg) {
+  const el = document.getElementById("err-box");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+const BTN_IDLE = `<span>Masuk</span><div class="circle-arrow"><i class="fas fa-arrow-right"></i></div>`;
+
+const SAVED_DEV = "galpadi_dev_saved";  // ID yang sengaja disimpan di perangkat/browser ini
+
+function saveUser(d) {
+  localStorage.setItem("galpadi_user", d.username);
+  if (d.device_id) localStorage.setItem("dev", d.device_id);
+  else localStorage.removeItem("dev");
+}
+
+// Masuk ke dashboard hanya jika browser ini sudah terverifikasi ID-nya (sesi) atau punya ID tersimpan.
+async function proceed(d) {
+  saveUser(d);
+  if (d.device_id) { location.replace("dashboard.html"); return; }
+  const saved = localStorage.getItem(SAVED_DEV);
+  if (saved) {
+    try {
+      const r = await fetch("/api/device/claim", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ device_id: saved })
+      });
+      if (r.ok) { localStorage.setItem("dev", saved); location.replace("dashboard.html"); return; }
+      localStorage.removeItem(SAVED_DEV);  // ID tersimpan sudah tidak cocok -> minta ulang
+    } catch (e) {}
+  }
+  location.replace("device.html");
+}
+
+async function doLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const remember = document.getElementById("remember").checked;
+  const btn = document.getElementById("btn-submit");
+
+  if (!username || !password) { showErr("Username dan password wajib diisi."); return; }
+  btn.innerHTML = `<span>Memproses...</span>`;
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password, remember })
+    });
+    const d = await res.json().catch(() => ({}));
+    if (res.ok) {
+      if (remember) localStorage.setItem("username", username); else localStorage.removeItem("username");
+      await proceed(d);
+      return;
+    }
+    showErr(d.detail || "Login gagal. Periksa username dan password Anda.");
+  } catch (err) {
+    showErr("Server tidak tersedia, periksa koneksi.");
+  }
+  btn.innerHTML = BTN_IDLE;
+  btn.disabled = false;
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const saved = localStorage.getItem("username");
+  if (saved) document.getElementById("username").value = saved;
+  // Sesi masih aktif? Langsung masuk.
+  try {
+    const me = await fetch("/api/auth/me");
+    if (me.ok) { await proceed(await me.json()); }
+  } catch (e) {}
+});
+</script>
+</body>
+</html>

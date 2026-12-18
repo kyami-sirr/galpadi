@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GALPADI - Monitoring</title>
+<link rel="icon" href="assets/Logo Galpadi transparan.png">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="monitoring.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="main">
+  <header>
+    <div class="header-top">
+      <img src="assets/Logo Galpadi transparan.png" class="logo-galpadi" alt="GALPADI">
+      <div class="user-chip-wrapper" style="position: relative;">
+        <div class="user-chip" id="user-chip-btn" onclick="toggleUserMenu()" style="cursor: pointer;">
+          <img src="assets/avatar.png" alt="Avatar" onerror="this.style.display='none'">
+          <span id="uname2">Roni Jaelani</span>
+          <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--tx-light);"></i>
+        </div>
+        <div id="user-dropdown" class="hide" style="position: absolute; right: 0; top: 45px; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); width: 160px; overflow: hidden; z-index: 100;">
+          <div style="padding: 12px; border-bottom: 1px solid #F1F5F9; font-size: 11px; color: var(--tx-light);">
+            Masuk sebagai<br><b id="uname-dropdown" style="color: var(--tx); font-size: 12px;">Roni Jaelani</b>
+          </div>
+          <button onclick="logout()" style="width: 100%; padding: 10px 14px; background: transparent; border: none; text-align: left; display: flex; align-items: center; gap: 8px; color: #EF4444; font-size: 12px; font-weight: 600; cursor: pointer;">
+            <i class="fas fa-right-from-bracket"></i> Keluar (Logout)
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-mid">
+      <div class="greeting">
+        <p>Halo,</p>
+        <h1 id="uname">Roni Jaelani</h1>
+        <p>Kelola budidaya padi Anda dengan lebih mudah, cerdas, dan terintegrasi.</p>
+      </div>
+      <div class="weather-card">
+        <div class="ic"><i class="fas fa-sun" style="color: #f59e0b;"></i></div>
+        <div>
+          <small>Tasikmalaya</small>
+          <b>28°C</b>
+          <span style="font-size:9px; color:var(--tx-light); display:block;">Cerah Berawan</span>
+        </div>
+        <div style="border-left: 1px solid #E2E8F0; padding-left: 10px; margin-left: 4px; text-align: left;">
+          <b id="w-day" style="font-size: 11px; color: var(--b); display: block; line-height: 1.2;">Kamis</b>
+          <small id="w-date" style="font-size: 9px; color: var(--tx-light); white-space: nowrap;">-</small>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <main id="mon-view"></main>
+  
+  <nav id="nav">
+    <a href="dashboard.html"><img src="assets/Dashboard.png"><span>Dashboard</span></a>
+    <a href="monitoring.html" class="on"><img src="assets/Monitoring.png"><span>Monitoring</span></a>
+    <a href="control.html"><img src="assets/Control.png"><span>Control</span></a>
+    <a href="calendar.html"><img src="assets/Calender.png"><span>Calender</span></a>
+
+  </nav>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script data-galpadi-src="config.js"></script>
+<script data-galpadi-src="galpadi-data.js"></script>
+<script data-galpadi-src="mqtt-client.js"></script>
+<script data-galpadi-src="monitoring.js"></script>
+<script src="server-sync.js"></script>
+</body>
+</html>

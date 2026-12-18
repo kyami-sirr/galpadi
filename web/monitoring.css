@@ -1,0 +1,93 @@
+/* GALPADI - Monitoring CSS */
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.toggle-pill { flex: 1; background: var(--card); border: 1px solid #E2E8F0; padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--tx-light); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: var(--sh); transition: all 0.2s ease; }
+.toggle-pill.active { background: var(--g); color: #fff; border-color: var(--g); }
+.dropdown-pill { background: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 12px; border-radius: 12px; display: flex; align-items: center; gap: 6px; box-shadow: var(--sh); }
+
+/* Tombol Pilihan Zona */
+.zone-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: var(--tx);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.zone-btn.active {
+  background: var(--g);
+  color: #fff;
+  border-color: var(--g);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+.zone-btn:hover:not(.active) {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+}
+
+/* Backward compatibility untuk galon-btn jika ada */
+.galon-btn {
+  flex: 1;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: var(--tx);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.galon-btn.active {
+  background: var(--g);
+  color: #fff;
+  border-color: var(--g);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.chart-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 10px; color: var(--tx-light); justify-content: center; }
+.chart-legend span { display: flex; align-items: center; gap: 4px; }
+.chart-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.tbl { width: 100%; overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+.tbl th { color: var(--tx-light); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid #E2E8F0; }
+.tbl td { padding: 10px; border-bottom: 1px solid #F1F5F9; color: var(--b); }
+.dot-status { width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block; }
+
+/* Monitoring - pemilihan periode tren */
+.trend-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.trend-date { background:#F8FAFC; border:1px solid #E2E8F0; padding:6px 10px; border-radius:10px; display:flex; align-items:center; gap:6px; }
+.trend-date i { color:var(--g); font-size:11px; }
+.trend-date input { border:none; outline:none; background:transparent; color:var(--tx); font-size:11px; font-weight:600; }
+.period-tabs { display:flex; gap:6px; margin:12px 0 8px; }
+.period-tabs button { flex:1; border:1px solid #E2E8F0; background:#F8FAFC; color:var(--tx-light); padding:7px 10px; border-radius:9px; font-size:11px; font-weight:700; cursor:pointer; }
+.period-tabs button.active { background:var(--g); color:#fff; border-color:var(--g); }
+.period-label { display:inline-flex; align-items:center; gap:5px; background:var(--g-light); color:var(--g); padding:4px 9px; border-radius:10px; font-size:9.5px; font-weight:600; margin-bottom:10px; }
+.history-empty { margin-top:10px; padding:9px 10px; border-radius:9px; background:#F8FAFC; border:1px dashed #CBD5E1; color:var(--tx-light); font-size:10px; line-height:1.4; }
+.history-empty i { margin-right:5px; }
+.summary-period { font-size:9.5px; color:var(--tx-light); background:#F1F5F9; padding:4px 8px; border-radius:9px; font-weight:600; }
+.sensor-unavailable { margin-top:12px; display:flex; gap:8px; align-items:flex-start; padding:10px 12px; background:#F1F5F9; border:1px solid #E2E8F0; border-radius:10px; color:#64748B; }
+.sensor-unavailable i { margin-top:1px; }
+.sensor-unavailable b { display:block; font-size:10.5px; color:var(--tx); }
+.sensor-unavailable span { display:block; font-size:9.5px; line-height:1.4; margin-top:2px; }
+.zone-btn span { font-size:9px; opacity:.8; }
+
+@media (max-width: 600px) {
+  .g3 { grid-template-columns: repeat(2, 1fr); }
+  .trend-head { flex-direction:column; }
+  .trend-date { width:100%; justify-content:center; }
+}
